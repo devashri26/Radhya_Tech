@@ -2,27 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Linkedin, Twitter, Facebook } from 'lucide-react';
 
-const footerLinks = {
-  company: [
-    { name: 'About Us', path: '/about' },
-    { name: 'Our Team', path: '/about#leadership' },
-    { name: 'Careers', path: '/careers' },
-    { name: 'Contact', path: '/contact' },
-  ],
-  services: [
-    { name: 'Technology Consulting', path: '/services#tech' },
-    { name: 'Corporate Staffing', path: '/services#staffing' },
-    { name: 'Education & Training', path: '/services#education' },
-    { name: 'Industry-Academia', path: '/services#academia' },
-  ],
-  industries: [
-    { name: 'Information Technology', path: '/industries' },
-    { name: 'Engineering & Manufacturing', path: '/industries' },
-    { name: 'Academic & Research', path: '/industries' },
-    { name: 'Telecommunications', path: '/industries' },
-  ],
-};
-
 export const Footer = () => {
   return (
     <footer className="bg-[#1e3a8a] text-white" data-testid="footer">
@@ -61,17 +40,26 @@ export const Footer = () => {
           <div>
             <h4 className="font-semibold text-lg mb-6">Company</h4>
             <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.name}>
-                  <Link 
-                    to={link.path} 
-                    className="text-slate-300 hover:text-white transition-colors text-sm"
-                    data-testid={`footer-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link to="/about" className="text-slate-300 hover:text-white transition-colors text-sm">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/about#leadership" className="text-slate-300 hover:text-white transition-colors text-sm">
+                  Our Team
+                </Link>
+              </li>
+              <li>
+                <Link to="/careers" className="text-slate-300 hover:text-white transition-colors text-sm">
+                  Careers
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-slate-300 hover:text-white transition-colors text-sm">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -79,17 +67,26 @@ export const Footer = () => {
           <div>
             <h4 className="font-semibold text-lg mb-6">Services</h4>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.name}>
-                  <Link 
-                    to={link.path} 
-                    className="text-slate-300 hover:text-white transition-colors text-sm"
-                    data-testid={`footer-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link to="/services#tech" className="text-slate-300 hover:text-white transition-colors text-sm">
+                  Technology Consulting
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#staffing" className="text-slate-300 hover:text-white transition-colors text-sm">
+                  Corporate Staffing
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#education" className="text-slate-300 hover:text-white transition-colors text-sm">
+                  Education & Training
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#academia" className="text-slate-300 hover:text-white transition-colors text-sm">
+                  Industry-Academia
+                </Link>
+              </li>
             </ul>
           </div>
 
