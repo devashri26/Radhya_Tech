@@ -1,0 +1,168 @@
+{
+  "brand_identity": {
+    "name": "Radhya Tech Solutions",
+    "tagline": "Empowering Business with Workforce & Technology Excellence",
+    "tone": "Professional, Trustworthy, Modern, Innovative, Human-Centric",
+    "theme_mode": "light"
+  },
+  "design_system": {
+    "colors": {
+      "primary": {
+        "DEFAULT": "#0099ff",
+        "foreground": "#ffffff",
+        "hover": "#007acc",
+        "description": "Brand Blue - Primary Actions, Links, Active States"
+      },
+      "secondary": {
+        "DEFAULT": "#8e44ad",
+        "foreground": "#ffffff",
+        "description": "Brand Purple - Accents, Gradients, Creative Highlights"
+      },
+      "accent": {
+        "DEFAULT": "#2ecc71",
+        "foreground": "#ffffff",
+        "description": "Brand Green - Success, Growth, 'Why Choose Us' Icons"
+      },
+      "neutral": {
+        "DEFAULT": "#1e3a8a",
+        "foreground": "#ffffff",
+        "description": "Brand Navy - Headings, Footer Background, Strong Text"
+      },
+      "background": {
+        "default": "#ffffff",
+        "subtle": "#f8fafc",
+        "highlight": "#eff6ff"
+      },
+      "text": {
+        "primary": "#0f172a",
+        "secondary": "#475569",
+        "muted": "#94a3b8"
+      }
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "Inter, sans-serif"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-6xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-4xl font-bold tracking-tight",
+        "h3": "text-xl md:text-2xl font-semibold",
+        "body": "text-base md:text-lg leading-relaxed text-slate-600"
+      }
+    },
+    "spacing": {
+      "section_padding": "py-16 md:py-24",
+      "container_padding": "px-6 md:px-12 lg:px-24",
+      "element_gap": "gap-6 md:gap-8"
+    },
+    "visual_enhancers": {
+      "border_radius": "rounded-xl",
+      "shadows": {
+        "card": "shadow-sm hover:shadow-md transition-shadow duration-300",
+        "floating": "shadow-lg shadow-blue-900/5"
+      },
+      "glassmorphism": "backdrop-blur-md bg-white/80 border-b border-slate-200/50"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_main": {
+        "url": "https://images.unsplash.com/photo-1769740333462-9a63bfa914bc?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Modern corporate team meeting",
+        "usage": "Hero section right side or background with overlay"
+      },
+      "about_leadership": {
+        "url": "https://images.unsplash.com/photo-1758691736580-a41e0cfe9e9f?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Leadership presentation",
+        "usage": "About Us section, Leadership profile"
+      },
+      "services_tech": {
+        "url": "https://images.unsplash.com/photo-1677469684186-3b1817bce098?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Abstract technology blue waves",
+        "usage": "Services section background or card headers"
+      },
+      "partnership": {
+        "url": "https://images.unsplash.com/photo-1758599543152-a73184816eba?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Business partnership handshake",
+        "usage": "Why Choose Us or Contact section"
+      },
+      "careers_culture": {
+        "url": "https://images.unsplash.com/photo-1758691737568-a1572060ce5a?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Diverse team collaboration",
+        "usage": "Careers page hero"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px, color matches section theme"
+    }
+  },
+  "components": {
+    "navbar": {
+      "style": "Sticky top-0 z-50 glassmorphism",
+      "elements": "Logo (Left), Nav Links (Center/Right), CTA Button (Right)",
+      "mobile": "Hamburger menu with slide-out drawer"
+    },
+    "hero": {
+      "layout": "Split layout: Left Text (H1, Subtext, 2 CTAs), Right Image",
+      "bg": "White with subtle blue gradient mesh or blob in background"
+    },
+    "buttons": {
+      "primary": "bg-[#0099ff] hover:bg-[#007acc] text-white rounded-full px-8 py-3 font-medium transition-all hover:scale-105",
+      "secondary": "bg-white text-[#1e3a8a] border border-[#1e3a8a]/20 hover:bg-slate-50 rounded-full px-8 py-3 font-medium transition-all"
+    },
+    "cards": {
+      "service_card": "bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 group",
+      "feature_card": "bg-slate-50 p-6 rounded-lg border border-transparent hover:border-blue-100 transition-colors"
+    },
+    "forms": {
+      "style": "Shadcn Input/Textarea with customized focus ring (Brand Blue)",
+      "layout": "Single column on mobile, two columns on desktop for name/email"
+    },
+    "footer": {
+      "style": "bg-[#1e3a8a] text-white py-16",
+      "elements": "Grid layout: Company Info, Quick Links, Services, Contact Info"
+    }
+  },
+  "animations": {
+    "library": "framer-motion",
+    "defaults": {
+      "fade_up": {
+        "initial": { "opacity": 0, "y": 20 },
+        "whileInView": { "opacity": 1, "y": 0 },
+        "viewport": { "once": true },
+        "transition": { "duration": 0.5 }
+      },
+      "stagger": {
+        "container": {
+          "hidden": { "opacity": 0 },
+          "show": {
+            "opacity": 1,
+            "transition": { "staggerChildren": 0.1 }
+          }
+        },
+        "item": {
+          "hidden": { "opacity": 0, "y": 20 },
+          "show": { "opacity": 1, "y": 0 }
+        }
+      }
+    }
+  },
+  "universal_guidelines": {
+    "general": [
+      "Do not use generic centered layouts everywhere. Use asymmetry for interest.",
+      "Ensure text contrast ratio is at least 4.5:1.",
+      "Use 2-3x more whitespace than typical designs.",
+      "All interactive elements must have hover states.",
+      "Use 'data-testid' on all interactive elements."
+    ],
+    "frontend_rules": [
+      "Use Tailwind CSS for all styling.",
+      "Use Shadcn UI for complex interactive components (Dialog, Accordion, Form).",
+      "Do not use 'transition: all'. Animate specific properties.",
+      "Ensure mobile responsiveness for all sections (stack columns on mobile)."
+    ]
+  },
+  "instructions_to_main_agent": "Follow this design system strictly. Implement the pages defined in the problem statement using these guidelines. Use the provided image URLs. Ensure the 'Light Theme' is enforced globally."
+}
