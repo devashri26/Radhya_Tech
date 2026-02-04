@@ -19,100 +19,6 @@ import {
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 
-const services = [
-  {
-    id: 'tech',
-    icon: Code,
-    color: '#0099ff',
-    title: 'Technology Consulting',
-    description: 'Leveraging cutting-edge technology to drive business efficiency and growth.',
-    features: [
-      {
-        icon: Cloud,
-        title: 'Digital Transformation',
-        description: 'Leveraging AI, Cloud, and Automation to drive business efficiency.',
-      },
-      {
-        icon: Cog,
-        title: 'Custom Software Solutions',
-        description: 'Developing rigorously tested software tailored to your specific industry needs, ensuring optimal performance and scalability.',
-      },
-      {
-        icon: LineChart,
-        title: 'Project Management',
-        description: 'Rigorous agile methodologies to ensure your technical projects are delivered on time and within budget.',
-      },
-    ],
-  },
-  {
-    id: 'staffing',
-    icon: Users,
-    color: '#8e44ad',
-    title: 'Corporate Staffing & Recruitment',
-    description: 'Connecting top talent with leading organizations across the globe.',
-    features: [
-      {
-        icon: UserCheck,
-        title: 'Agile Workforce Solutions',
-        description: 'Whether you need on-site talent in Helsingborg, hybrid roles, or remote offshore teams in India, we provide flexible staffing that adapts to your project cycles.',
-      },
-      {
-        icon: Search,
-        title: 'Executive Search',
-        description: 'Identifying and securing top-tier leadership talent that aligns with your organizational culture.',
-      },
-      {
-        icon: Building2,
-        title: 'RPO (Recruitment Process Outsourcing)',
-        description: 'Managing your entire recruitment function to lower cost-per-hire while increasing candidate quality.',
-      },
-    ],
-  },
-  {
-    id: 'education',
-    icon: GraduationCap,
-    color: '#2ecc71',
-    title: 'Education & Skill Development',
-    description: 'Empowering individuals and teams with knowledge and skills for the future.',
-    features: [
-      {
-        icon: BookOpen,
-        title: 'Corporate Training',
-        description: 'Upskilling existing teams in emerging technologies (AI, Data Science, AWS) to close the skill gap.',
-      },
-      {
-        icon: Globe2,
-        title: 'Overseas Education Consulting',
-        description: 'Guiding students and professionals in navigating global education opportunities, with a focus on European universities.',
-      },
-    ],
-  },
-  {
-    id: 'academia',
-    icon: Building2,
-    color: '#1e3a8a',
-    title: 'Industry-Academia Collaboration',
-    description: 'Bridging the gap between academic research and industrial application.',
-    features: [
-      {
-        icon: Microscope,
-        title: 'Innovation Labs',
-        description: 'Setting up joint research centers where students work on real-world industry problems.',
-      },
-      {
-        icon: Handshake,
-        title: 'Placement and Internship Support',
-        description: 'We connect Academic Institutions with Industries for student campus placements and internship support.',
-      },
-      {
-        icon: Users,
-        title: 'Faculty Exchange Programs',
-        description: 'Facilitating knowledge transfer between international universities and local institutions.',
-      },
-    ],
-  },
-];
-
 export const ServicesPage = () => {
   return (
     <div className="min-h-screen pt-20" data-testid="services-page">
@@ -137,69 +43,281 @@ export const ServicesPage = () => {
         </div>
       </section>
 
-      {/* Services Sections */}
-      {services.map((service, serviceIndex) => (
-        <section 
-          key={service.id}
-          id={service.id}
-          className={`py-20 lg:py-28 ${serviceIndex % 2 === 0 ? 'bg-white' : 'bg-[#f8fafc]'}`}
-          data-testid={`service-section-${service.id}`}
-        >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="flex flex-col lg:flex-row gap-12 lg:gap-16"
-            >
-              {/* Service Header */}
-              <div className="lg:w-1/3">
-                <div 
-                  className="w-16 h-16 rounded-xl flex items-center justify-center mb-6"
-                  style={{ backgroundColor: `${service.color}15` }}
-                >
-                  <service.icon className="w-8 h-8" style={{ color: service.color }} />
-                </div>
-                <h2 className="text-3xl font-bold text-[#1e3a8a] mb-4">
-                  {service.title}
-                </h2>
-                <p className="text-slate-600 text-lg leading-relaxed">
-                  {service.description}
-                </p>
+      {/* Technology Consulting */}
+      <section id="tech" className="py-20 lg:py-28 bg-white" data-testid="service-section-tech">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col lg:flex-row gap-12 lg:gap-16"
+          >
+            <div className="lg:w-1/3">
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-[#0099ff]/15">
+                <Code className="w-8 h-8 text-[#0099ff]" />
               </div>
+              <h2 className="text-3xl font-bold text-[#1e3a8a] mb-4">Technology Consulting</h2>
+              <p className="text-slate-600 text-lg leading-relaxed">
+                Leveraging cutting-edge technology to drive business efficiency and growth.
+              </p>
+            </div>
 
-              {/* Service Features */}
-              <div className="lg:w-2/3 grid md:grid-cols-2 gap-6">
-                {service.features.map((feature, featureIndex) => (
-                  <motion.div
-                    key={feature.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: featureIndex * 0.1 }}
-                    className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
-                    data-testid={`service-feature-${service.id}-${featureIndex}`}
-                  >
-                    <div 
-                      className="w-12 h-12 rounded-lg flex items-center justify-center mb-4"
-                      style={{ backgroundColor: `${service.color}10` }}
-                    >
-                      <feature.icon className="w-6 h-6" style={{ color: service.color }} />
-                    </div>
-                    <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">
-                      {feature.title}
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </motion.div>
-                ))}
+            <div className="lg:w-2/3 grid md:grid-cols-2 gap-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#0099ff]/10">
+                  <Cloud className="w-6 h-6 text-[#0099ff]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Digital Transformation</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Leveraging AI, Cloud, and Automation to drive business efficiency.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#0099ff]/10">
+                  <Cog className="w-6 h-6 text-[#0099ff]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Custom Software Solutions</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Developing rigorously tested software tailored to your specific industry needs.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#0099ff]/10">
+                  <LineChart className="w-6 h-6 text-[#0099ff]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Project Management</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Rigorous agile methodologies to ensure your projects are delivered on time.
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Corporate Staffing */}
+      <section id="staffing" className="py-20 lg:py-28 bg-[#f8fafc]" data-testid="service-section-staffing">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col lg:flex-row gap-12 lg:gap-16"
+          >
+            <div className="lg:w-1/3">
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-[#8e44ad]/15">
+                <Users className="w-8 h-8 text-[#8e44ad]" />
               </div>
-            </motion.div>
-          </div>
-        </section>
-      ))}
+              <h2 className="text-3xl font-bold text-[#1e3a8a] mb-4">Corporate Staffing & Recruitment</h2>
+              <p className="text-slate-600 text-lg leading-relaxed">
+                Connecting top talent with leading organizations across the globe.
+              </p>
+            </div>
+
+            <div className="lg:w-2/3 grid md:grid-cols-2 gap-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#8e44ad]/10">
+                  <UserCheck className="w-6 h-6 text-[#8e44ad]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Agile Workforce Solutions</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Flexible staffing that adapts to your project cycles - on-site, hybrid, or remote.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#8e44ad]/10">
+                  <Search className="w-6 h-6 text-[#8e44ad]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Executive Search</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Identifying and securing top-tier leadership talent for your organization.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#8e44ad]/10">
+                  <Building2 className="w-6 h-6 text-[#8e44ad]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">RPO Services</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Managing your entire recruitment function to lower cost and increase quality.
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Education */}
+      <section id="education" className="py-20 lg:py-28 bg-white" data-testid="service-section-education">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col lg:flex-row gap-12 lg:gap-16"
+          >
+            <div className="lg:w-1/3">
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-[#2ecc71]/15">
+                <GraduationCap className="w-8 h-8 text-[#2ecc71]" />
+              </div>
+              <h2 className="text-3xl font-bold text-[#1e3a8a] mb-4">Education & Skill Development</h2>
+              <p className="text-slate-600 text-lg leading-relaxed">
+                Empowering individuals and teams with knowledge and skills for the future.
+              </p>
+            </div>
+
+            <div className="lg:w-2/3 grid md:grid-cols-2 gap-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#2ecc71]/10">
+                  <BookOpen className="w-6 h-6 text-[#2ecc71]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Corporate Training</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Upskilling teams in emerging technologies like AI, Data Science, and AWS.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#2ecc71]/10">
+                  <Globe2 className="w-6 h-6 text-[#2ecc71]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Overseas Education Consulting</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Guiding students in navigating global education opportunities.
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Industry-Academia */}
+      <section id="academia" className="py-20 lg:py-28 bg-[#f8fafc]" data-testid="service-section-academia">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col lg:flex-row gap-12 lg:gap-16"
+          >
+            <div className="lg:w-1/3">
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-[#1e3a8a]/15">
+                <Building2 className="w-8 h-8 text-[#1e3a8a]" />
+              </div>
+              <h2 className="text-3xl font-bold text-[#1e3a8a] mb-4">Industry-Academia Collaboration</h2>
+              <p className="text-slate-600 text-lg leading-relaxed">
+                Bridging the gap between academic research and industrial application.
+              </p>
+            </div>
+
+            <div className="lg:w-2/3 grid md:grid-cols-2 gap-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#1e3a8a]/10">
+                  <Microscope className="w-6 h-6 text-[#1e3a8a]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Innovation Labs</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Setting up joint research centers for real-world industry problems.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#1e3a8a]/10">
+                  <Handshake className="w-6 h-6 text-[#1e3a8a]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Placement & Internship Support</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Connecting Academic Institutions with Industries for student placements.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-[#1e3a8a]/10">
+                  <Users className="w-6 h-6 text-[#1e3a8a]" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#1e3a8a] mb-2">Faculty Exchange Programs</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Facilitating knowledge transfer between international universities.
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
       {/* CTA Section */}
       <section className="py-20 lg:py-28 bg-[#1e3a8a]" data-testid="services-cta">

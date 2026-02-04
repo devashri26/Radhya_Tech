@@ -6,59 +6,10 @@ import {
   GraduationCap, 
   Radio, 
   Briefcase, 
-  ArrowRight,
-  Cloud,
-  Shield,
-  Cog,
-  Microscope,
-  Users,
-  LineChart
+  ArrowRight
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/button';
-
-const industries = [
-  {
-    icon: Monitor,
-    color: '#0099ff',
-    title: 'Information Technology',
-    description: 'Software development, Web development, Cloud infrastructure, and Cybersecurity.',
-    tags: ['Software Dev', 'Web Dev', 'Cloud', 'Security'],
-    features: [Cloud, Shield, Monitor],
-  },
-  {
-    icon: Cpu,
-    color: '#8e44ad',
-    title: 'Engineering & Manufacturing',
-    description: 'R&D support, automation engineers, and VLSI design.',
-    tags: ['R&D', 'Automation', 'VLSI Design'],
-    features: [Cog, Cpu, LineChart],
-  },
-  {
-    icon: GraduationCap,
-    color: '#2ecc71',
-    title: 'Academic & Research',
-    description: 'Universities, vocational training centers, and research labs.',
-    tags: ['Universities', 'Training', 'Research'],
-    features: [GraduationCap, Microscope, Users],
-  },
-  {
-    icon: Radio,
-    color: '#1e3a8a',
-    title: 'Telecommunications',
-    description: 'Network engineering and infrastructure projects.',
-    tags: ['Network', 'Infrastructure', '5G'],
-    features: [Radio, Cloud, Shield],
-  },
-  {
-    icon: Briefcase,
-    color: '#0099ff',
-    title: 'Professional Services',
-    description: 'HR consultancy, business process automation, and strategy.',
-    tags: ['HR', 'BPA', 'Strategy'],
-    features: [Briefcase, Users, LineChart],
-  },
-];
 
 export const IndustriesPage = () => {
   return (
@@ -88,55 +39,120 @@ export const IndustriesPage = () => {
       <section className="py-20 lg:py-28 bg-white" data-testid="industries-grid">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {industries.map((industry, index) => (
-              <motion.div
-                key={industry.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group"
-                data-testid={`industry-card-${index}`}
-              >
-                <div 
-                  className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
-                  style={{ backgroundColor: `${industry.color}15` }}
-                >
-                  <industry.icon className="w-8 h-8" style={{ color: industry.color }} />
-                </div>
-                <h3 className="text-xl font-bold text-[#1e3a8a] mb-3">
-                  {industry.title}
-                </h3>
-                <p className="text-slate-600 leading-relaxed mb-6">
-                  {industry.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {industry.tags.map((tag) => (
-                    <span 
-                      key={tag}
-                      className="text-xs font-medium px-3 py-1 rounded-full"
-                      style={{ 
-                        backgroundColor: `${industry.color}10`, 
-                        color: industry.color 
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex gap-3 pt-4 border-t border-slate-100">
-                  {industry.features.map((FeatureIcon, i) => (
-                    <div 
-                      key={i}
-                      className="w-8 h-8 rounded-lg flex items-center justify-center"
-                      style={{ backgroundColor: `${industry.color}08` }}
-                    >
-                      <FeatureIcon className="w-4 h-4 text-slate-400" />
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+            {/* IT */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group"
+              data-testid="industry-card-0"
+            >
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform bg-[#0099ff]/15">
+                <Monitor className="w-8 h-8 text-[#0099ff]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1e3a8a] mb-3">Information Technology</h3>
+              <p className="text-slate-600 leading-relaxed mb-6">
+                Software development, Web development, Cloud infrastructure, and Cybersecurity.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#0099ff]/10 text-[#0099ff]">Software Dev</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#0099ff]/10 text-[#0099ff]">Cloud</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#0099ff]/10 text-[#0099ff]">Security</span>
+              </div>
+            </motion.div>
+
+            {/* Engineering */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group"
+              data-testid="industry-card-1"
+            >
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform bg-[#8e44ad]/15">
+                <Cpu className="w-8 h-8 text-[#8e44ad]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1e3a8a] mb-3">Engineering & Manufacturing</h3>
+              <p className="text-slate-600 leading-relaxed mb-6">
+                R&D support, automation engineers, and VLSI design.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#8e44ad]/10 text-[#8e44ad]">R&D</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#8e44ad]/10 text-[#8e44ad]">Automation</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#8e44ad]/10 text-[#8e44ad]">VLSI</span>
+              </div>
+            </motion.div>
+
+            {/* Academic */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group"
+              data-testid="industry-card-2"
+            >
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform bg-[#2ecc71]/15">
+                <GraduationCap className="w-8 h-8 text-[#2ecc71]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1e3a8a] mb-3">Academic & Research</h3>
+              <p className="text-slate-600 leading-relaxed mb-6">
+                Universities, vocational training centers, and research labs.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#2ecc71]/10 text-[#2ecc71]">Universities</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#2ecc71]/10 text-[#2ecc71]">Training</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#2ecc71]/10 text-[#2ecc71]">Research</span>
+              </div>
+            </motion.div>
+
+            {/* Telecom */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group"
+              data-testid="industry-card-3"
+            >
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform bg-[#1e3a8a]/15">
+                <Radio className="w-8 h-8 text-[#1e3a8a]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1e3a8a] mb-3">Telecommunications</h3>
+              <p className="text-slate-600 leading-relaxed mb-6">
+                Network engineering and infrastructure projects.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#1e3a8a]/10 text-[#1e3a8a]">Network</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#1e3a8a]/10 text-[#1e3a8a]">Infrastructure</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#1e3a8a]/10 text-[#1e3a8a]">5G</span>
+              </div>
+            </motion.div>
+
+            {/* Professional Services */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group"
+              data-testid="industry-card-4"
+            >
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform bg-[#0099ff]/15">
+                <Briefcase className="w-8 h-8 text-[#0099ff]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1e3a8a] mb-3">Professional Services</h3>
+              <p className="text-slate-600 leading-relaxed mb-6">
+                HR consultancy, business process automation, and strategy.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#0099ff]/10 text-[#0099ff]">HR</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#0099ff]/10 text-[#0099ff]">BPA</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#0099ff]/10 text-[#0099ff]">Strategy</span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -151,39 +167,57 @@ export const IndustriesPage = () => {
             transition={{ duration: 0.5 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-4">
-              Our Global Impact
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-4">Our Global Impact</h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               Numbers that reflect our commitment to excellence and growth.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-4 gap-8">
-            {[
-              { value: '15+', label: 'Years Experience', color: '#0099ff' },
-              { value: '50+', label: 'Happy Clients', color: '#8e44ad' },
-              { value: '200+', label: 'Projects Delivered', color: '#2ecc71' },
-              { value: '2', label: 'Global Offices', color: '#1e3a8a' },
-            ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="text-center"
-                data-testid={`stat-${index}`}
-              >
-                <p 
-                  className="text-5xl font-bold mb-2"
-                  style={{ color: stat.color }}
-                >
-                  {stat.value}
-                </p>
-                <p className="text-slate-600 font-medium">{stat.label}</p>
-              </motion.div>
-            ))}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="text-center"
+              data-testid="stat-0"
+            >
+              <p className="text-5xl font-bold mb-2 text-[#0099ff]">15+</p>
+              <p className="text-slate-600 font-medium">Years Experience</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-center"
+              data-testid="stat-1"
+            >
+              <p className="text-5xl font-bold mb-2 text-[#8e44ad]">50+</p>
+              <p className="text-slate-600 font-medium">Happy Clients</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="text-center"
+              data-testid="stat-2"
+            >
+              <p className="text-5xl font-bold mb-2 text-[#2ecc71]">200+</p>
+              <p className="text-slate-600 font-medium">Projects Delivered</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="text-center"
+              data-testid="stat-3"
+            >
+              <p className="text-5xl font-bold mb-2 text-[#1e3a8a]">2</p>
+              <p className="text-slate-600 font-medium">Global Offices</p>
+            </motion.div>
           </div>
         </div>
       </section>
