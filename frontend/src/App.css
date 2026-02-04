@@ -1,34 +1,128 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Radhya Tech Solutions - Custom Styles */
+
+/* Gradient backgrounds */
+.bg-gradient-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 50%, #f8fafc 100%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.bg-gradient-subtle {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
+/* Glass effect */
+.glass-nav {
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+/* Button styles */
+.btn-primary {
+    background-color: var(--brand-blue);
     color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
-.App-link {
-    color: #61dafb;
+.btn-primary:hover {
+    background-color: var(--brand-blue-hover);
+    transform: scale(1.02);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.btn-secondary {
+    background-color: white;
+    color: var(--brand-navy);
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    border: 1px solid rgba(30, 58, 138, 0.2);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #f8fafc;
+    transform: scale(1.02);
+}
+
+/* Card hover effects */
+.card-hover {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px -10px rgba(0, 153, 255, 0.15);
+}
+
+/* Section backgrounds */
+.section-light {
+    background-color: var(--bg-default);
+}
+
+.section-subtle {
+    background-color: var(--bg-subtle);
+}
+
+.section-highlight {
+    background-color: var(--bg-highlight);
+}
+
+/* Text colors */
+.text-brand-blue {
+    color: var(--brand-blue);
+}
+
+.text-brand-purple {
+    color: var(--brand-purple);
+}
+
+.text-brand-green {
+    color: var(--brand-green);
+}
+
+.text-brand-navy {
+    color: var(--brand-navy);
+}
+
+/* Background colors */
+.bg-brand-blue {
+    background-color: var(--brand-blue);
+}
+
+.bg-brand-purple {
+    background-color: var(--brand-purple);
+}
+
+.bg-brand-green {
+    background-color: var(--brand-green);
+}
+
+.bg-brand-navy {
+    background-color: var(--brand-navy);
+}
+
+/* Focus states for accessibility */
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 153, 255, 0.3);
+}
+
+/* Link styles */
+.link-hover {
+    transition: color 0.2s;
+}
+
+.link-hover:hover {
+    color: var(--brand-blue);
+}
+
+/* Loading spinner */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
 }
