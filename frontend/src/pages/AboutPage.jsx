@@ -2,39 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, Heart, Lightbulb, Award, Users, GraduationCap, Briefcase } from 'lucide-react';
 
-const coreValues = [
-  {
-    icon: Heart,
-    title: 'Customer-Centricity',
-    description: 'Our customers are at the heart of everything we do. We tailor our solutions to help them achieve specific business objectives, ensuring satisfaction and success.',
-    color: '#0099ff',
-  },
-  {
-    icon: Target,
-    title: 'Integrity & Transparency',
-    description: 'We believe in doing business the right way—honestly and ethically. This builds a foundation of mutual respect with our clients, partners, and candidates.',
-    color: '#8e44ad',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Innovation',
-    description: 'We embrace change. Whether it\'s automating a business process or designing a new curriculum, we constantly seek new methodologies to stay ahead of the curve.',
-    color: '#2ecc71',
-  },
-  {
-    icon: Award,
-    title: 'Excellence',
-    description: 'We pursue excellence in every aspect, from delivering meticulously tested software to providing seamless staffing services.',
-    color: '#1e3a8a',
-  },
-  {
-    icon: Users,
-    title: 'Collaboration',
-    description: 'Success is a collective effort. We foster synergies between academic institutions and corporate industries to create shared value.',
-    color: '#0099ff',
-  },
-];
-
 export const AboutPage = () => {
   return (
     <div className="min-h-screen pt-20" data-testid="about-page">
@@ -83,9 +50,7 @@ export const AboutPage = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-6">
-                Who We Are
-              </h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-6">Who We Are</h2>
               <p className="text-slate-600 text-lg leading-relaxed mb-6">
                 Much like our global peers, we believe in "People Empowerment." We don't just fill positions; 
                 we build teams that drive long-term growth. We foster an open culture that encourages innovation, 
@@ -112,39 +77,97 @@ export const AboutPage = () => {
             className="text-center mb-16"
           >
             <span className="text-[#8e44ad] font-semibold text-sm uppercase tracking-wider">Our Foundation</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mt-4 mb-4">
-              Core Values
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mt-4 mb-4">Core Values</h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               We believe that culture drives performance. These core principles guide every decision we make.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {coreValues.map((value, index) => (
-              <motion.div
-                key={value.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
-                data-testid={`value-card-${index}`}
-              >
-                <div 
-                  className="w-14 h-14 rounded-xl flex items-center justify-center mb-6"
-                  style={{ backgroundColor: `${value.color}15` }}
-                >
-                  <value.icon className="w-7 h-7" style={{ color: value.color }} />
-                </div>
-                <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">
-                  {value.title}
-                </h3>
-                <p className="text-slate-600 leading-relaxed">
-                  {value.description}
-                </p>
-              </motion.div>
-            ))}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              data-testid="value-card-0"
+            >
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-[#0099ff]/15">
+                <Heart className="w-7 h-7 text-[#0099ff]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">Customer-Centricity</h3>
+              <p className="text-slate-600 leading-relaxed">
+                Our customers are at the heart of everything we do. We tailor our solutions to help them achieve specific business objectives.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              data-testid="value-card-1"
+            >
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-[#8e44ad]/15">
+                <Target className="w-7 h-7 text-[#8e44ad]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">Integrity & Transparency</h3>
+              <p className="text-slate-600 leading-relaxed">
+                We believe in doing business the right way—honestly and ethically. This builds a foundation of mutual respect.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              data-testid="value-card-2"
+            >
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-[#2ecc71]/15">
+                <Lightbulb className="w-7 h-7 text-[#2ecc71]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">Innovation</h3>
+              <p className="text-slate-600 leading-relaxed">
+                We embrace change. Whether it's automating a business process or designing a new curriculum, we constantly seek new methodologies.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              data-testid="value-card-3"
+            >
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-[#1e3a8a]/15">
+                <Award className="w-7 h-7 text-[#1e3a8a]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">Excellence</h3>
+              <p className="text-slate-600 leading-relaxed">
+                We pursue excellence in every aspect, from delivering meticulously tested software to providing seamless staffing services.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              data-testid="value-card-4"
+            >
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-[#0099ff]/15">
+                <Users className="w-7 h-7 text-[#0099ff]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">Collaboration</h3>
+              <p className="text-slate-600 leading-relaxed">
+                Success is a collective effort. We foster synergies between academic institutions and corporate industries to create shared value.
+              </p>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -160,9 +183,7 @@ export const AboutPage = () => {
             className="text-center mb-16"
           >
             <span className="text-[#2ecc71] font-semibold text-sm uppercase tracking-wider">Leadership</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mt-4 mb-4">
-              Meet Our Founder
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mt-4 mb-4">Meet Our Founder</h2>
           </motion.div>
 
           <motion.div
@@ -185,9 +206,7 @@ export const AboutPage = () => {
                   </div>
                 </div>
                 <div className="flex-1 text-center md:text-left">
-                  <h3 className="text-2xl font-bold text-[#1e3a8a] mb-2">
-                    Dr. Anuradha Pawar
-                  </h3>
+                  <h3 className="text-2xl font-bold text-[#1e3a8a] mb-2">Dr. Anuradha Pawar</h3>
                   <p className="text-slate-500 mb-4">Founder & CEO</p>
                   <blockquote className="text-lg text-slate-700 italic mb-6 border-l-4 border-[#0099ff] pl-4">
                     "We believe that technology and talent are the true engines of progress."

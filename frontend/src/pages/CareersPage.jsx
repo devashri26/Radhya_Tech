@@ -28,42 +28,6 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const benefits = [
-  {
-    icon: GraduationCap,
-    title: 'Continuous Learning',
-    description: 'Access to the latest certifications and training.',
-    color: '#0099ff',
-  },
-  {
-    icon: Globe,
-    title: 'Global Exposure',
-    description: 'Opportunities to work on international projects across Sweden, India, and Globally.',
-    color: '#8e44ad',
-  },
-  {
-    icon: Clock,
-    title: 'Work-Life Balance',
-    description: 'Flexible working models including hybrid and remote options.',
-    color: '#2ecc71',
-  },
-];
-
-const openings = [
-  {
-    category: 'Software and Web Development',
-    roles: ['Java Developer', 'Python Developer', 'Full Stack Developer'],
-    color: '#0099ff',
-    icon: Code,
-  },
-  {
-    category: 'Academic Trainers',
-    roles: ['Web Development Trainer', 'AI/ML Trainer', 'Data Science Trainer'],
-    color: '#8e44ad',
-    icon: BookOpen,
-  },
-];
-
 export const CareersPage = () => {
   const [formData, setFormData] = useState({
     full_name: '',
@@ -134,39 +98,57 @@ export const CareersPage = () => {
             transition={{ duration: 0.5 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-4">
-              Why Work With Us?
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-4">Why Work With Us?</h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               We invest in people. Fostering talent, nurturing growth, and shaping fulfilling careers is our priority.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {benefits.map((benefit, index) => (
-              <motion.div
-                key={benefit.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center"
-                data-testid={`benefit-card-${index}`}
-              >
-                <div 
-                  className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto"
-                  style={{ backgroundColor: `${benefit.color}15` }}
-                >
-                  <benefit.icon className="w-8 h-8" style={{ color: benefit.color }} />
-                </div>
-                <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">
-                  {benefit.title}
-                </h3>
-                <p className="text-slate-600 leading-relaxed">
-                  {benefit.description}
-                </p>
-              </motion.div>
-            ))}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center"
+              data-testid="benefit-card-0"
+            >
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto bg-[#0099ff]/15">
+                <GraduationCap className="w-8 h-8 text-[#0099ff]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">Continuous Learning</h3>
+              <p className="text-slate-600 leading-relaxed">Access to the latest certifications and training.</p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center"
+              data-testid="benefit-card-1"
+            >
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto bg-[#8e44ad]/15">
+                <Globe className="w-8 h-8 text-[#8e44ad]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">Global Exposure</h3>
+              <p className="text-slate-600 leading-relaxed">Opportunities to work on international projects across Sweden, India, and Globally.</p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center"
+              data-testid="benefit-card-2"
+            >
+              <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto bg-[#2ecc71]/15">
+                <Clock className="w-8 h-8 text-[#2ecc71]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#1e3a8a] mb-3">Work-Life Balance</h3>
+              <p className="text-slate-600 leading-relaxed">Flexible working models including hybrid and remote options.</p>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -181,46 +163,72 @@ export const CareersPage = () => {
             transition={{ duration: 0.5 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-4">
-              Current Openings
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-4">Current Openings</h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               Join our team and be part of something extraordinary.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {openings.map((opening, index) => (
-              <motion.div
-                key={opening.category}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm"
-                data-testid={`opening-card-${index}`}
-              >
-                <div className="flex items-center gap-4 mb-6">
-                  <div 
-                    className="w-12 h-12 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${opening.color}15` }}
-                  >
-                    <opening.icon className="w-6 h-6" style={{ color: opening.color }} />
-                  </div>
-                  <h3 className="text-xl font-semibold text-[#1e3a8a]">
-                    {opening.category}
-                  </h3>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm"
+              data-testid="opening-card-0"
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#0099ff]/15">
+                  <Code className="w-6 h-6 text-[#0099ff]" />
                 </div>
-                <ul className="space-y-3">
-                  {opening.roles.map((role) => (
-                    <li key={role} className="flex items-center gap-3">
-                      <Briefcase className="w-4 h-4 text-slate-400" />
-                      <span className="text-slate-600">{role}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
+                <h3 className="text-xl font-semibold text-[#1e3a8a]">Software and Web Development</h3>
+              </div>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <Briefcase className="w-4 h-4 text-slate-400" />
+                  <span className="text-slate-600">Java Developer</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Briefcase className="w-4 h-4 text-slate-400" />
+                  <span className="text-slate-600">Python Developer</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Briefcase className="w-4 h-4 text-slate-400" />
+                  <span className="text-slate-600">Full Stack Developer</span>
+                </li>
+              </ul>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm"
+              data-testid="opening-card-1"
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#8e44ad]/15">
+                  <BookOpen className="w-6 h-6 text-[#8e44ad]" />
+                </div>
+                <h3 className="text-xl font-semibold text-[#1e3a8a]">Academic Trainers</h3>
+              </div>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <Briefcase className="w-4 h-4 text-slate-400" />
+                  <span className="text-slate-600">Web Development Trainer</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Briefcase className="w-4 h-4 text-slate-400" />
+                  <span className="text-slate-600">AI/ML Trainer</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Briefcase className="w-4 h-4 text-slate-400" />
+                  <span className="text-slate-600">Data Science Trainer</span>
+                </li>
+              </ul>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -236,9 +244,7 @@ export const CareersPage = () => {
             className="max-w-2xl mx-auto"
           >
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-4">
-                Apply Now
-              </h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#1e3a8a] mb-4">Apply Now</h2>
               <p className="text-slate-600 text-lg">
                 Don't see a role that fits? We are always looking for exceptional talent. 
                 Send us your CV, and let's build the future together.
@@ -255,9 +261,7 @@ export const CareersPage = () => {
                 <div className="w-16 h-16 bg-[#2ecc71]/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle className="w-8 h-8 text-[#2ecc71]" />
                 </div>
-                <h3 className="text-xl font-semibold text-[#1e3a8a] mb-2">
-                  Application Submitted!
-                </h3>
+                <h3 className="text-xl font-semibold text-[#1e3a8a] mb-2">Application Submitted!</h3>
                 <p className="text-slate-600 mb-4">
                   Thank you for your interest. We'll review your application and get back to you soon.
                 </p>
